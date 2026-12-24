@@ -47,20 +47,20 @@ export const Tamil3DCanvas: React.FC<Tamil3DCanvasProps> = ({
 
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, lowPowerMode ? 1 : 1.5));
-    renderer.setClearColor(0x090706, 0); // transparent background
+    renderer.setClearColor(0xF5EBD3, 0); // transparent background
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x090706, 0.0035);
+    scene.fog = new THREE.FogExp2(0xF5EBD3, 0.0035);
 
     const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 1000);
     camera.position.z = 85;
 
     // Ambient & Point Lighting
-    const ambientLight = new THREE.AmbientLight(0xfff5db, 0.9);
+    const ambientLight = new THREE.AmbientLight(0x8A3B20, 0.9);
     scene.add(ambientLight);
 
-    const goldLampLight = new THREE.PointLight(0xF6D889, 2.5, 200);
+    const goldLampLight = new THREE.PointLight(0x17573A, 2.5, 200);
     goldLampLight.position.set(0, 10, 50);
     scene.add(goldLampLight);
 
@@ -82,12 +82,12 @@ export const Tamil3DCanvas: React.FC<Tamil3DCanvasProps> = ({
 
       // Outer golden halo
       const grad = ctx.createRadialGradient(128, 128, 20, 128, 128, 120);
-      grad.addColorStop(0, isForeground ? 'rgba(246, 216, 137, 0.95)' : 'rgba(201, 164, 92, 0.7)');
-      grad.addColorStop(0.7, isForeground ? 'rgba(201, 164, 92, 0.4)' : 'rgba(119, 113, 106, 0.2)');
+      grad.addColorStop(0, isForeground ? 'rgba(23, 87, 58, 0.95)' : 'rgba(168, 74, 40, 0.7)');
+      grad.addColorStop(0.7, isForeground ? 'rgba(168, 74, 40, 0.4)' : 'rgba(124,107,84, 0.2)');
       grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
       // Shadow / ambient glow
-      ctx.shadowColor = '#F6D889';
+      ctx.shadowColor = '#17573A';
       ctx.shadowBlur = isForeground ? 22 : 8;
 
       ctx.font = `600 ${char.length > 2 ? '68px' : '100px'} "Noto Serif Tamil", "Noto Sans Tamil", serif`;
@@ -96,7 +96,7 @@ export const Tamil3DCanvas: React.FC<Tamil3DCanvasProps> = ({
 
       // Inner bright metallic core highlight
       ctx.shadowBlur = 0;
-      ctx.fillStyle = isForeground ? '#FFF3D4' : '#E8D6AD';
+      ctx.fillStyle = isForeground ? '#A84A28' : '#41301F';
       ctx.font = `700 ${char.length > 2 ? '66px' : '98px'} "Noto Serif Tamil", "Noto Sans Tamil", serif`;
       ctx.fillText(char, 128, 128);
 
@@ -134,9 +134,9 @@ export const Tamil3DCanvas: React.FC<Tamil3DCanvasProps> = ({
       const material = new THREE.MeshBasicMaterial({
         map: texture,
         transparent: true,
-        opacity: depthLayer === 0 ? 0.28 : depthLayer === 1 ? 0.55 : 0.88,
+        opacity: depthLayer === 0 ? 0.14 : depthLayer === 1 ? 0.28 : 0.45,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         side: THREE.DoubleSide,
       });
 
@@ -190,9 +190,9 @@ export const Tamil3DCanvas: React.FC<Tamil3DCanvasProps> = ({
     const pCtx = pCanvas.getContext('2d');
     if (pCtx) {
       const grad = pCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, 'rgba(255, 235, 170, 1)');
-      grad.addColorStop(0.3, 'rgba(246, 216, 137, 0.7)');
-      grad.addColorStop(1, 'rgba(201, 164, 92, 0)');
+      grad.addColorStop(0, 'rgba(168,74,40, 1)');
+      grad.addColorStop(0.3, 'rgba(23, 87, 58, 0.7)');
+      grad.addColorStop(1, 'rgba(168, 74, 40, 0)');
       pCtx.fillStyle = grad;
       pCtx.beginPath();
       pCtx.arc(16, 16, 16, 0, Math.PI * 2);
@@ -205,7 +205,7 @@ export const Tamil3DCanvas: React.FC<Tamil3DCanvasProps> = ({
       map: particleTex,
       transparent: true,
       opacity: 0.65,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       depthWrite: false,
     });
 

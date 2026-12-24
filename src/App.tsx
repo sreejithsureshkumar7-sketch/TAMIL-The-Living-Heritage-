@@ -106,7 +106,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#090706] text-[#E8D6AD] selection:bg-[#C9A45C]/30 selection:text-[#F6D889] overflow-x-hidden font-sans">
+    <div className="relative min-h-screen bg-[#F5EBD3] text-[#41301F] selection:bg-[#A84A28]/30 selection:text-[#17573A] overflow-x-hidden font-sans">
       {/* 3D WebGL Canvas Layer (Continuous Floating Tamil Letters & Dust Particles) */}
       <Tamil3DCanvas reducedMotion={reducedMotion} />
 

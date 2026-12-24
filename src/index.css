@@ -1,19 +1,34 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Sans+Tamil:wght@300;400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;600;700;900&display=swap');
 
+/*
+  TAMIL — The Living Heritage
+  Palm-leaf manuscript / temple stone: sand ground, terracotta carving,
+  deep leaf green headings. (Approved design panel 2.)
+*/
 @layer base {
   :root {
-    --color-obsidian: #090706;
-    --color-maroon: #260B0D;
-    --color-gold-antique: #C9A45C;
-    --color-gold-bright: #F6D889;
-    --color-parchment: #E8D6AD;
-    --color-stone: #77716A;
+    --color-sand: #F5EBD3;
+    --color-palm-leaf: #EBD9AF;
+    --color-terracotta: #A84A28;
+    --color-terracotta-deep: #8A3B20;
+    --color-leaf-green: #17573A;
+    --color-ink: #41301F;
+    --color-stone: #7C6B54;
   }
 
   body {
-    background-color: #090706;
-    color: #E8D6AD;
+    /* Sand manuscript ground with faint palm-leaf ruling */
+    background-color: var(--color-sand);
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 35px,
+        rgba(168, 74, 40, 0.045) 35px,
+        rgba(168, 74, 40, 0.045) 36px
+      );
+    color: var(--color-ink);
     font-family: 'Noto Sans Tamil', 'Noto Serif Tamil', system-ui, -apple-system, sans-serif;
   }
 
@@ -30,40 +45,78 @@
   }
 }
 
-/* Custom Scrollbar in Ancient Gold & Stone */
+/* Scrollbar in sand & terracotta */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090706;
+  background: #F5EBD3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #260B0D;
-  border: 1px solid #C9A45C40;
+  background: #C8A878;
+  border: 1px solid rgba(168, 74, 40, 0.45);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C9A45C;
+  background: #A84A28;
 }
 
-/* Stone Carving Texture & Inscription Glow */
+/*
+  Carved temple border band — the repeating terracotta frieze that runs
+  under the header in the approved design.
+*/
+.carved-band {
+  height: 14px;
+  border-top: 1px solid rgba(138, 59, 32, 0.55);
+  border-bottom: 1px solid rgba(138, 59, 32, 0.55);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(168, 74, 40, 0.85) 0,
+      rgba(168, 74, 40, 0.85) 6px,
+      rgba(235, 217, 175, 0.9) 6px,
+      rgba(235, 217, 175, 0.9) 12px
+    );
+  opacity: 0.75;
+}
+
+/*
+  Heritage card — palm-leaf sheet on temple stone: warm cream face,
+  terracotta edge, inner carved rule. Used by the timeline cards,
+  literature cards and hero stat tiles.
+*/
 .stone-panel {
-  background: radial-gradient(circle at 50% 0%, #1e0d0f 0%, #0d0808 60%, #070505 100%);
-  border: 1px solid rgba(201, 164, 92, 0.22);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(246, 216, 137, 0.15);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      rgba(168, 74, 40, 0.05) 27px,
+      rgba(168, 74, 40, 0.05) 28px
+    ),
+    linear-gradient(180deg, #FBF3DE 0%, #F3E5C6 100%);
+  border: 1px solid rgba(168, 74, 40, 0.45);
+  box-shadow:
+    inset 0 0 0 3px #FBF3DE,
+    inset 0 0 0 4px rgba(168, 74, 40, 0.28),
+    0 8px 22px -12px rgba(99, 69, 44, 0.55);
 }
 
 .stone-panel:hover {
-  border-color: rgba(246, 216, 137, 0.45);
-  box-shadow: 0 14px 40px -10px rgba(201, 164, 92, 0.12), inset 0 1px 0 0 rgba(246, 216, 137, 0.3);
+  border-color: rgba(23, 87, 58, 0.65);
+  box-shadow:
+    inset 0 0 0 3px #FBF3DE,
+    inset 0 0 0 4px rgba(23, 87, 58, 0.35),
+    0 14px 30px -14px rgba(99, 69, 44, 0.6);
 }
 
+/* Headings sit flat on the manuscript — no glow on a light ground */
 .gold-glow-text {
-  text-shadow: 0 0 20px rgba(246, 216, 137, 0.4), 0 0 40px rgba(201, 164, 92, 0.2);
+  text-shadow: 0 1px 0 rgba(251, 243, 222, 0.9);
 }
 
 .gold-border-ornament {
@@ -74,7 +127,7 @@
 .gold-border-ornament::after {
   content: "❖";
   position: absolute;
-  color: #C9A45C;
+  color: #A84A28;
   font-size: 10px;
 }
 
@@ -88,34 +141,45 @@
   right: -8px;
 }
 
-/* Palm Leaf Manuscript Texture */
+/* Palm-leaf manuscript card */
 .parchment-card {
-  background: linear-gradient(135deg, rgba(38, 11, 13, 0.75) 0%, rgba(13, 8, 8, 0.95) 100%);
-  border: 1px solid rgba(201, 164, 92, 0.3);
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 0 8px 24px rgba(0, 0, 0, 0.6);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      rgba(168, 74, 40, 0.06) 27px,
+      rgba(168, 74, 40, 0.06) 28px
+    ),
+    linear-gradient(135deg, #F7EBCB 0%, #EBD9AF 100%);
+  border: 1px solid rgba(168, 74, 40, 0.5);
+  box-shadow:
+    inset 0 0 0 3px rgba(251, 243, 222, 0.65),
+    inset 0 0 0 4px rgba(168, 74, 40, 0.25),
+    0 8px 24px -14px rgba(99, 69, 44, 0.6);
 }
 
-/* Temple Lamp Flame Flicker */
+/* Temple lamp flame flicker */
 @keyframes flameFlicker {
   0%, 100% {
     transform: scale(1) translateY(0);
     opacity: 0.9;
-    filter: drop-shadow(0 0 12px #F6D889);
+    filter: drop-shadow(0 0 8px rgba(201, 106, 59, 0.55));
   }
   25% {
     transform: scale(1.08) translateY(-1px);
     opacity: 1;
-    filter: drop-shadow(0 0 16px #ffbe33);
+    filter: drop-shadow(0 0 12px rgba(201, 106, 59, 0.75));
   }
   50% {
     transform: scale(0.95) translateY(1px);
     opacity: 0.85;
-    filter: drop-shadow(0 0 10px #C9A45C);
+    filter: drop-shadow(0 0 7px rgba(168, 74, 40, 0.5));
   }
   75% {
     transform: scale(1.04) translateY(-0.5px);
     opacity: 0.95;
-    filter: drop-shadow(0 0 14px #F6D889);
+    filter: drop-shadow(0 0 10px rgba(201, 106, 59, 0.65));
   }
 }
 
@@ -123,7 +187,7 @@
   animation: flameFlicker 3s ease-in-out infinite alternate;
 }
 
-/* Float Animation */
+/* Float animation */
 @keyframes slowFloat {
   0% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-10px) rotate(1deg); }
@@ -134,7 +198,7 @@
   animation: slowFloat 6s ease-in-out infinite;
 }
 
-/* Light Beam Volumetric Sweep */
+/* Light beam sweep */
 @keyframes lightSweep {
   0% { opacity: 0.15; transform: rotate(-25deg) translateX(-20%); }
   50% { opacity: 0.35; transform: rotate(-22deg) translateX(0%); }
